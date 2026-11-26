@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
  - Fixed Cinemachine Spline Smoother giving the first and last knots of an open spline incorrect tangents (UUM-162834)
  - Fixed a NullReferenceException in the Scene view when a GameObject with Cinemachine Group Framing but no Cinemachine Camera is selected (UUM-163802)
  - Fixed Cinemachine Spline Dolly leaking native memory when destroyed after updating while inactive (UUM-156453)
+## [3.1.9-pre.1] - 2026-11-26
+
+### Bugfixes
+ - Fixed UnityVectorExtensions.NormalizeAngle returning values below -180 for negative angles (UUM-162857)
 
 ## [3.1.8] - 2026-11-19
 
