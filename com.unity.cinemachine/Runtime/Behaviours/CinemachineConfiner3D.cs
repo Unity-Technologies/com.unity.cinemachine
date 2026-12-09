@@ -1,5 +1,6 @@
 #if CINEMACHINE_PHYSICS
 
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Unity.Cinemachine
@@ -48,10 +49,21 @@ namespace Unity.Cinemachine
             SlowingDistance = Mathf.Max(0, SlowingDistance);
         }
 
+        /// <summary>Discards the previous camera positions so that slowing restarts from the current position.</summary>
+        protected override void OnEnable()
+        {
+            base.OnEnable();
+            var extraStates = new List<VcamExtraState>();
+            GetAllExtraStates(extraStates);
+            foreach (var extra in extraStates)
+                extra.PreviousCameraPositionIsValid = false;
+        }
+
         class VcamExtraState : VcamExtraStateBase
         {
             public Vector3 PreviousDisplacement;
             public Vector3 PreviousCameraPosition;
+            public bool PreviousCameraPositionIsValid;
         };
 
         /// <summary>Check if the bounding volume is defined</summary>
@@ -88,14 +100,21 @@ namespace Unity.Cinemachine
             CinemachineVirtualCameraBase vcam,
             CinemachineCore.Stage stage, ref CameraState state, float deltaTime)
         {
-            if (stage == CinemachineCore.Stage.Body && IsValid)
+            if (stage == CinemachineCore.Stage.Body)
             {
                 var extra = GetExtraState<VcamExtraState>(vcam);
+                if (!IsValid)
+                {
+                    extra.PreviousCameraPositionIsValid = false;
+                    extra.PreviousDisplacement = Vector3.zero;
+                    return;
+                }
                 var camPos = state.GetCorrectedPosition();
 
                 // Snap the point inside the bounds
                 var newPos = ConfinePoint(camPos);
-                if (SlowingDistance > Epsilon && deltaTime >= 0 && vcam.PreviousStateIsValid)
+                if (SlowingDistance > Epsilon && deltaTime >= 0 && vcam.PreviousStateIsValid
+                    && extra.PreviousCameraPositionIsValid)
                 {
                     // Reduce speed if moving towards the edge and close enough to it
                     var prevPos = extra.PreviousCameraPosition;
@@ -114,6 +133,7 @@ namespace Unity.Cinemachine
                 state.PositionCorrection += displacement;
                 extra.PreviousCameraPosition = state.GetCorrectedPosition();
                 extra.PreviousDisplacement = displacement;
+                extra.PreviousCameraPositionIsValid = true;
             }
         }
 
