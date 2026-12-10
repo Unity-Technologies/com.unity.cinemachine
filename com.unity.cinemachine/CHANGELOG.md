@@ -4,6 +4,13 @@ All notable changes to this package will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [3.1.9-pre.1] - 2026-12-10
+
+### Bugfixes
+ - Fixed the camera jumping to the world origin when a Bounding Volume is assigned to Cinemachine Confiner 3D in Play mode with Slowing Distance above zero (UUM-162469)
+ - Fixed Cinemachine Pan Tilt recentering away from the target's forward when the camera's parent is rotated or Reference Frame is not Parent Object (UUM-162824)
+ - Fixed momentary input axes returning to center using Accel Time instead of Decel Time when the control is released (UUM-162851)
+
 ## [3.1.8] - 2026-11-19
 
 ### Bugfixes
