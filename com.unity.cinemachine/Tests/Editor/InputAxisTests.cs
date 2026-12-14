@@ -145,5 +145,81 @@ namespace Unity.Cinemachine.Tests.Editor
             }
             // We can't test that it gets there because SmoothDamp is not so precise
         }
+
+        [Test]
+        public void MomentaryAxisUsesAccelTimeWhenPressedAndDecelTimeWhenReleased()
+        {
+            const float inputValue = 10;
+            var axis = new InputAxis
+            {
+                Range = new Vector2(-100f, 100f), Value = 0, Center = 0,
+                Restrictions = InputAxis.RestrictionFlags.Momentary
+            };
+
+            var driver = new DefaultInputAxisDriver { AccelTime = 0.1f, DecelTime = 1f };
+            for (int i = 0; i < 10; ++i)
+                driver.ProcessInput(ref axis, inputValue, k_DeltaTime);
+            Assert.AreEqual(inputValue, axis.Value, 0.01f);
+            driver.ProcessInput(ref axis, 0, k_DeltaTime);
+            Assert.Greater(axis.Value, inputValue * 0.5f, "Release must use DecelTime");
+
+            axis.Value = axis.Center;
+            driver = new DefaultInputAxisDriver { AccelTime = 1f, DecelTime = 0.1f };
+            driver.ProcessInput(ref axis, inputValue, k_DeltaTime);
+            Assert.Less(axis.Value, inputValue * 0.5f, "Press must use AccelTime");
+            for (int i = 0; i < 30; ++i)
+                driver.ProcessInput(ref axis, inputValue, k_DeltaTime);
+            Assert.AreEqual(inputValue, axis.Value, 0.01f);
+            driver.ProcessInput(ref axis, 0, k_DeltaTime);
+            Assert.Less(axis.Value, inputValue * 0.1f, "Release must use DecelTime");
+        }
+
+        static IEnumerable MomentaryAxisReleaseTestCases
+        {
+            get
+            {
+                yield return new TestCaseData(0f, 10f, 0f).SetName("Release_Positive");
+                yield return new TestCaseData(0f, -10f, 0f).SetName("Release_Negative");
+                yield return new TestCaseData(30f, 10f, 0f).SetName("Release_NonZeroCenter");
+                yield return new TestCaseData(0f, 10f, 5f).SetName("PartialRelease");
+                yield return new TestCaseData(0f, 10f, -10f).SetName("Reversal");
+                yield return new TestCaseData(30f, -10f, 10f).SetName("Reversal_NonZeroCenter");
+            }
+        }
+
+        [Test, TestCaseSource(nameof(MomentaryAxisReleaseTestCases))]
+        public void MomentaryAxisUsesDecelTimeWhenMovingTowardCenter(float center, float heldInput, float newInput)
+        {
+            var axis = new InputAxis
+            {
+                Range = new Vector2(-100f, 100f), Value = center, Center = center,
+                Restrictions = InputAxis.RestrictionFlags.Momentary
+            };
+            var driver = new DefaultInputAxisDriver { AccelTime = 0.1f, DecelTime = 1f };
+            for (int i = 0; i < 10; ++i)
+                driver.ProcessInput(ref axis, heldInput, k_DeltaTime);
+            Assert.AreEqual(center + heldInput, axis.Value, 0.01f);
+
+            driver.ProcessInput(ref axis, newInput, k_DeltaTime);
+            var remaining = (axis.Value - (center + newInput)) / (heldInput - newInput);
+            Assert.Greater(remaining, 0.5f, "Moving toward center must use DecelTime");
+        }
+
+        [TestCase(0f, 10f)]
+        [TestCase(30f, -10f)]
+        public void MomentaryAxisUsesAccelTimePastCenterWhenReversingWithZeroDecelTime(float center, float heldInput)
+        {
+            var axis = new InputAxis
+            {
+                Range = new Vector2(-100f, 100f), Value = center + heldInput, Center = center,
+                Restrictions = InputAxis.RestrictionFlags.Momentary
+            };
+            var driver = new DefaultInputAxisDriver { AccelTime = 1f, DecelTime = 0f };
+
+            driver.ProcessInput(ref axis, -heldInput, k_DeltaTime);
+            var progressPastCenter = (center - axis.Value) / heldInput;
+            Assert.Greater(progressPastCenter, 0f, "Zero DecelTime must reach center at once");
+            Assert.Less(progressPastCenter, 0.5f, "Moving away from center must use AccelTime");
+        }
     }
 }

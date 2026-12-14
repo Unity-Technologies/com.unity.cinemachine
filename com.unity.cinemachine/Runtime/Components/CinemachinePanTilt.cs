@@ -171,7 +171,7 @@ namespace Unity.Cinemachine
 
             if (Application.isPlaying)
             {
-                var recenterTarget = GetRecenterTarget();
+                var recenterTarget = GetRecenterTarget(referenceFrame);
                 PanAxis.UpdateRecentering(deltaTime, gotInputX, recenterTarget.x);
                 TiltAxis.UpdateRecentering(deltaTime, gotInputY, recenterTarget.y);
             }
@@ -243,21 +243,20 @@ namespace Unity.Cinemachine
         /// Get the horizonmtal and vertical angles that correspong to "at rest" position.
         /// </summary>
         /// <returns>X is horizontal angle (rot Y) and Y is vertical angle (rot X)</returns>
-        public Vector2 GetRecenterTarget()
+        public Vector2 GetRecenterTarget() => GetRecenterTarget(GetReferenceFrame(VcamState.ReferenceUp));
+
+        Vector2 GetRecenterTarget(Quaternion referenceFrame)
         {
             Transform t = null;
             switch (RecenterTarget)
             {
-                case RecenterTargetModes.TrackingTargetForward: t = VirtualCamera.Follow; break;
-                case RecenterTargetModes.LookAtTargetForward: t = VirtualCamera.LookAt; break;
+                case RecenterTargetModes.TrackingTargetForward: t = FollowTarget; break;
+                case RecenterTargetModes.LookAtTargetForward: t = LookAtTarget; break;
                 default: break;
             }
             if (t != null)
             {
-                var fwd = t.forward;
-                var parent = VirtualCamera.transform.parent;
-                if (parent != null)
-                    fwd = parent.rotation * fwd;
+                var fwd = Quaternion.Inverse(referenceFrame) * t.forward;
                 var v = Quaternion.FromToRotation(Vector3.forward, fwd).eulerAngles;
                 return new Vector2(NormalizeAngle(v.y), NormalizeAngle(v.x));
             }

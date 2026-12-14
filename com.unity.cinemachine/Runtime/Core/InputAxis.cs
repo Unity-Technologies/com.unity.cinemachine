@@ -358,9 +358,9 @@ namespace Unity.Cinemachine
         {
             const float k_Epsilon = UnityVectorExtensions.Epsilon;
 
-            var dampTime = Mathf.Abs(inputValue) < Mathf.Abs(m_CurrentSpeed) ? DecelTime : AccelTime;
             if ((axis.Restrictions & InputAxis.RestrictionFlags.Momentary) == 0)
             {
+                var dampTime = Mathf.Abs(inputValue) < Mathf.Abs(m_CurrentSpeed) ? DecelTime : AccelTime;
                 if (deltaTime < 0)
                     m_CurrentSpeed = 0;
                 else
@@ -386,10 +386,29 @@ namespace Unity.Cinemachine
                     axis.Value = axis.Center;
                 else
                 {
-                    var desiredValue =  axis.ClampValue(inputValue + axis.Center);
-                    axis.Value += Damper.Damp(desiredValue - axis.Value, dampTime, deltaTime);
+                    var desiredValue = axis.ClampValue(inputValue + axis.Center);
+                    var desiredOffset = desiredValue - axis.Center;
+                    var currentOffset = axis.Value - axis.Center;
+                    if (desiredOffset * currentOffset < 0)
+                        axis.Value = axis.Center + ReverseMomentaryOffset(currentOffset, desiredOffset, deltaTime);
+                    else
+                    {
+                        var dampTime = Mathf.Abs(desiredOffset) < Mathf.Abs(currentOffset) ? DecelTime : AccelTime;
+                        axis.Value += Damper.Damp(desiredValue - axis.Value, dampTime, deltaTime);
+                    }
                 }
             }
+        }
+
+        float ReverseMomentaryOffset(float currentOffset, float desiredOffset, float deltaTime)
+        {
+            var step = Damper.Damp(desiredOffset - currentOffset, DecelTime, deltaTime);
+            if (Mathf.Abs(step) <= Mathf.Abs(currentOffset))
+                return currentOffset + step;
+
+            // Spend the share of the frame that the step covers past center accelerating away from it
+            var timePastCenter = deltaTime * (1 - Mathf.Abs(currentOffset) / Mathf.Abs(step));
+            return Damper.Damp(desiredOffset, AccelTime, timePastCenter);
         }
 
         /// <summary>Reset an axis to at-rest state</summary>
