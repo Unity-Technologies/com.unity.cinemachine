@@ -108,7 +108,9 @@ namespace Unity.Cinemachine.Editor
         {
             // Show the group bounding box, as viewed from the camera position
             var vcam = target.ComponentOwner;
-            if (!target.enabled && vcam != null
+            if (vcam == null)
+                return;
+            if (!target.enabled
                 && (vcam.FollowTargetAsGroup != null && vcam.FollowTargetAsGroup.IsValid)
                 || (vcam.LookAtTargetAsGroup != null && vcam.LookAtTargetAsGroup.IsValid))
             {
