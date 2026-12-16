@@ -144,6 +144,8 @@ namespace Unity.Cinemachine
             m_IsAllocated = false;
         }
 
+        internal bool IsAllocated => m_IsAllocated;
+
         /// <summary>Check if the cached spline is still valid, without doing any costly knot checks.</summary>
         /// <param name="spline">The source spline</param>
         /// <param name="transform">The source spline's transform, or null</param>

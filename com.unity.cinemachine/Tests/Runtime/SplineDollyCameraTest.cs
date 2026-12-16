@@ -277,5 +277,19 @@ namespace Unity.Cinemachine.Tests
             UnityEngine.Assertions.Assert.AreApproximatelyEqual(expected: 2f, actual: m_Dolly.CameraPosition, tolerance: Mathf.Epsilon);
             UnityEngine.Assertions.Assert.AreApproximatelyEqual(expected: Vector3.Distance(m_CmCam.State.GetFinalPosition(), initialPosition), actual: 0, tolerance: Mathf.Epsilon);
         }
+
+        // UUM-156453
+        [Test]
+        public void CachedSplineIsDisposedWhenDestroyedAfterUpdateWhileInactive()
+        {
+            m_CmCam.gameObject.SetActive(false);
+            m_CmCam.InternalUpdateCameraState(Vector3.up, 0);
+            var cachedSpline = m_Dolly.SplineSettings.GetCachedSpline();
+            Assert.That(cachedSpline, Is.Not.Null);
+
+            UnityEngine.Object.DestroyImmediate(m_CmCam.gameObject);
+
+            Assert.That(cachedSpline.IsAllocated, Is.False);
+        }
     }
 }
