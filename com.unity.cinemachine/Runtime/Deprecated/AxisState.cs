@@ -367,8 +367,8 @@ namespace Unity.Cinemachine
         public struct Recentering
         {
             /// <summary>If checked, will enable automatic recentering of the
-            /// axis. If FALSE, recenting is disabled.</summary>
-            [Tooltip("If checked, will enable automatic recentering of the axis. If unchecked, recenting is disabled.")]
+            /// axis. If FALSE, recentering is disabled.</summary>
+            [Tooltip("If checked, will enable automatic recentering of the axis. If unchecked, recentering is disabled.")]
             public bool m_enabled;
 
             /// <summary>If no input has been detected, the camera will wait

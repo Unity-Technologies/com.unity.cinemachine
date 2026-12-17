@@ -11,7 +11,7 @@ namespace Unity.Cinemachine.Samples
         [Tooltip("This canvas will be enabled when there is a 3rdPersoAim camera active")]
         public Canvas ReticleCanvas;
 
-        [Tooltip("If non-null, this target will pe positioned on the screen over the actual aim target")]
+        [Tooltip("If non-null, this target will be positioned on the screen over the actual aim target")]
         public RectTransform AimTargetIndicator;
 
         bool m_HaveAimTarget;

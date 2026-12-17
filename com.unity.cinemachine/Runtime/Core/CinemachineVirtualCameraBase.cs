@@ -48,11 +48,11 @@ namespace Unity.Cinemachine
 
         /// <summary>
         /// The output channel functions like Unity layers.  Use it to filter the output of CinemachineCameras
-        /// to different CinemachineBrains, for instance in a multi-screen environemnt.
+        /// to different CinemachineBrains, for instance in a multi-screen environment.
         /// </summary>
         [NoSaveDuringPlay]
         [Tooltip("The output channel functions like Unity layers.  Use it to filter the output of CinemachineCameras "
-            + "to different CinemachineBrains, for instance in a multi-screen environemnt.")]
+            + "to different CinemachineBrains, for instance in a multi-screen environment.")]
         public OutputChannels OutputChannel = OutputChannels.Default;
 
         /// <summary>Helper for upgrading from CM2</summary>

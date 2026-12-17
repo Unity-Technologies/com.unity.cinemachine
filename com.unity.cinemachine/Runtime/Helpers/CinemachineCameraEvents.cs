@@ -29,10 +29,10 @@ namespace Unity.Cinemachine
         public CinemachineCore.CameraEvent CameraActivatedEvent = new ();
 
         /// <summary>
-        /// This event will fire whenever a virtual stops being live.
+        /// This event will fire whenever a virtual camera stops being live.
         /// If a blend is involved, then the event will fire after the last frame of the blend.
         /// </summary>
-        [Tooltip("This event will fire whenever a virtual stops being live.  If a blend is "
+        [Tooltip("This event will fire whenever a virtual camera stops being live.  If a blend is "
             + "involved, then the event will fire after the last frame of the blend.")]
         public CinemachineCore.CameraEvent CameraDeactivatedEvent = new ();
 

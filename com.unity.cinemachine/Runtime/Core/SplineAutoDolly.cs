@@ -168,7 +168,11 @@ namespace Unity.Cinemachine
                 // GML hack because SplineUtility.GetNearestPoint is buggy
                 normalizedPos = Mathf.Clamp01(normalizedPos);
 
-                var pos = spline.Spline.ConvertIndexUnit(normalizedPos, PathIndexUnit.Normalized, positionUnits);
+                // Positions are expressed along the scaled spline
+                var pos = sender is ISplineReferencer referencer && referencer.SplineSettings.Spline == spline
+                    ? referencer.SplineSettings.GetCachedSpline().ConvertIndexUnit(
+                        normalizedPos, PathIndexUnit.Normalized, positionUnits)
+                    : spline.Spline.ConvertIndexUnit(normalizedPos, PathIndexUnit.Normalized, positionUnits);
                 return pos + PositionOffset;
             }
         }

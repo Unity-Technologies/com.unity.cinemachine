@@ -61,7 +61,7 @@ namespace Unity.Cinemachine
         public float m_MaxDollyIn = 5000f;
 
         /// <summary>How much farther from the target can the camera go?</summary>
-        [Tooltip("The maximum distance away the target that this behaviour is allowed to move the camera.")]
+        [Tooltip("The maximum distance away from the target that this behaviour is allowed to move the camera.")]
         public float m_MaxDollyOut = 5000f;
 
         /// <summary>Set this to limit how close to the target the camera can get</summary>

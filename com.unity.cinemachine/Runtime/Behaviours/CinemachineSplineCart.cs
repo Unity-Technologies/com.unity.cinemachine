@@ -154,9 +154,8 @@ namespace Unity.Cinemachine
             var spline = m_SplineSettings.GetCachedSpline();
             if (spline != null)
             {
-                var splinePath = Spline.Splines[0];
                 SplinePosition = spline.StandardizePosition(distanceAlongPath, PositionUnits, out _);
-                var t = splinePath.ConvertIndexUnit(SplinePosition, PositionUnits, PathIndexUnit.Normalized);
+                var t = spline.ConvertIndexUnit(SplinePosition, PositionUnits, PathIndexUnit.Normalized);
                 spline.EvaluateSplineWithRoll(Spline.transform, t, m_RollCache.GetSplineRoll(this), out var pos, out var rot);
                 transform.ConservativeSetPositionAndRotation(pos, rot);
             }

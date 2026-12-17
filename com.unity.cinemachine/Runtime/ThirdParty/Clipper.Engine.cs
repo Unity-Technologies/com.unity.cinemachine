@@ -84,7 +84,7 @@ namespace Unity.Cinemachine
       return !(lm1 == lm2);
     }
 
-    public override bool Equals(object obj)
+    public override bool Equals(object? obj)
     {
       return obj is LocalMinima minima && this == minima;
     }

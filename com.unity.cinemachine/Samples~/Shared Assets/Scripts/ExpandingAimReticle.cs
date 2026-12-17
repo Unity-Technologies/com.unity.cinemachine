@@ -13,7 +13,7 @@ namespace Unity.Cinemachine.Samples
         [Vector2AsRange]
         public Vector2 RadiusRange;
 
-        [Tooltip("The time is takes for the aim reticle to adjust, when inaccurate.")]
+        [Tooltip("The time it takes for the aim reticle to adjust, when inaccurate.")]
         [Range(0, 1f)]
         public float BlendTime;
 

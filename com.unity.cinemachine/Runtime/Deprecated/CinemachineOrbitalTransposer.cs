@@ -214,7 +214,7 @@ namespace Unity.Cinemachine
         public Heading m_Heading = new Heading(Heading.HeadingDefinition.TargetForward, 4, 0);
 
         /// <summary>Parameters that control Automating Heading Recentering</summary>
-        [Tooltip("Automatic heading recentering.  The settings here defines how the camera "
+        [Tooltip("Automatic heading recentering.  The settings here define how the camera "
             + "will reposition itself in the absence of player input.")]
         public AxisState.Recentering m_RecenterToTargetHeading = new AxisState.Recentering(true, 1, 2);
 
