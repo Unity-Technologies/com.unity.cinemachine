@@ -77,11 +77,15 @@ namespace Unity.Cinemachine
                     var up = math.mul(knot.Rotation, new float3(0, 1, 0));
                     var fwd = p1[i] - knots[i];
                     var back = p2[i > 0 ? i - 1 : numPoints - 1] - knots[i];
+                    if (!spline.Closed && i == 0)
+                        back = -fwd;
+                    else if (!spline.Closed && i == numPoints - 1)
+                        fwd = -back;
                     var len = (math.length(back) + math.length(fwd)) * 0.5f;
 
                     knot.Rotation = quaternion.LookRotationSafe(fwd, up);
-                    knot.TangentIn =  (i == 0 && !spline.Closed) ? default : new float3(0, 0, -len);
-                    knot.TangentOut = (i == numPoints - 1 && !spline.Closed) ? default : new float3(0, 0, len);
+                    knot.TangentIn = new float3(0, 0, -len);
+                    knot.TangentOut = new float3(0, 0, len);
                     spline[i] = knot;
                 }
             }
