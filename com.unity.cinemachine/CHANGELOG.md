@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
  - Fixed Cinemachine Pan Tilt recentering away from the target's forward when the camera's parent is rotated or Reference Frame is not Parent Object (UUM-162824)
  - Fixed momentary input axes returning to center using Accel Time instead of Decel Time when the control is released (UUM-162851)
  - Fixed Cinemachine Spline Smoother giving the first and last knots of an open spline incorrect tangents (UUM-162834)
+ - Fixed a NullReferenceException in the Scene view when a GameObject with Cinemachine Group Framing but no Cinemachine Camera is selected (UUM-163802)
 
 ## [3.1.8] - 2026-11-19
 
