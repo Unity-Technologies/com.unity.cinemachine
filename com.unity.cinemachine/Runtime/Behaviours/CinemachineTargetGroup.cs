@@ -445,12 +445,20 @@ namespace Unity.Cinemachine
             for (int i = 1; i < count; ++i)
             {
                 var s = WeightedMemberBoundsForValidMember(Targets[m_ValidMembers[i]], m_AveragePos, m_MaxWeight);
-                var distance = (s.position - sphere.position).magnitude + s.radius;
+                var offset = s.position - sphere.position;
+                var centerDistance = offset.magnitude;
+                var distance = centerDistance + s.radius;
                 if (distance > sphere.radius)
                 {
-                    // Point is outside current sphere: update
-                    sphere.radius = (sphere.radius + distance) * 0.5f;
-                    sphere.position = (sphere.radius * sphere.position + (distance - sphere.radius) * s.position) / distance;
+                    // Current sphere is inside the member sphere
+                    if (centerDistance + sphere.radius <= s.radius)
+                        sphere = s;
+                    else
+                    {
+                        var newRadius = (sphere.radius + distance) * 0.5f;
+                        sphere.position += offset * ((newRadius - sphere.radius) / centerDistance);
+                        sphere.radius = newRadius;
+                    }
                 }
             }
             return sphere;
