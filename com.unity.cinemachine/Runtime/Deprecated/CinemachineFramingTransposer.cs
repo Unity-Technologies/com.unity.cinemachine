@@ -126,9 +126,9 @@ namespace Unity.Cinemachine
         [FormerlySerializedAs("m_DistanceDeadZoneSize")]
         public float m_DeadZoneDepth = 0;
 
-        /// <summary>If checked, then then soft zone will be unlimited in size</summary>
+        /// <summary>If checked, then the soft zone will be unlimited in size</summary>
         [Space]
-        [Tooltip("If checked, then then soft zone will be unlimited in size.")]
+        [Tooltip("If checked, then the soft zone will be unlimited in size.")]
         public bool m_UnlimitedSoftZone = false;
 
         /// <summary>When target is within this region, camera will gradually move to re-align
@@ -206,7 +206,7 @@ namespace Unity.Cinemachine
         public float m_MaxDollyIn = 5000f;
 
         /// <summary>How much farther from the target can the camera go?</summary>
-        [Tooltip("The maximum distance away the target that this behaviour is allowed to move the camera.")]
+        [Tooltip("The maximum distance away from the target that this behaviour is allowed to move the camera.")]
         public float m_MaxDollyOut = 5000f;
 
         /// <summary>Set this to limit how close to the target the camera can get</summary>

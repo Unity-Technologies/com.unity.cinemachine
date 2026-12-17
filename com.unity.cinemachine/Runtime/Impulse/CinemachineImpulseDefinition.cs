@@ -100,10 +100,10 @@ namespace Unity.Cinemachine
         public ImpulseTypes ImpulseType = ImpulseTypes.Legacy;    // Back-compatibility mode by default
 
         /// <summary>
-        /// This defines how the widely signal will spread within the effect radius before
+        /// This defines how widely the signal will spread within the effect radius before
         /// dissipating with distance from the impact point
         /// </summary>
-        [Tooltip("This defines how the widely signal will spread within the effect radius before "
+        [Tooltip("This defines how widely the signal will spread within the effect radius before "
             + "dissipating with distance from the impact point")]
         [Range(0,1)]
         [FormerlySerializedAs("m_DissipationRate")]

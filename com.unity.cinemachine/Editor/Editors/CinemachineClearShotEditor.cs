@@ -58,7 +58,7 @@ namespace Unity.Cinemachine.Editor
                     case EvaluatorState.EvaluatorOnSomeChildren:
                         helpBox.text = "Some child cameras do not have a Shot Quality Evaluator extension.  "
                             + "ClearShot requires a Shot Quality Evaluator on all the child cameras, or "
-                            + "alternatively on the ClearShot iself.  "
+                            + "alternatively on the ClearShot itself.  "
                             + GetAvailableQualityEvaluatorNames();
                         helpBox.messageType = HelpBoxMessageType.Warning;
                         helpBox.SetVisible(true);

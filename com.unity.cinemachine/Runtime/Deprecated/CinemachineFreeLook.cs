@@ -23,8 +23,8 @@ namespace Unity.Cinemachine
         [VcamTargetProperty]
         public Transform m_LookAt = null;
 
-        /// <summary>Object for the camera children wants to move with (the body target)</summary>
-        [Tooltip("Object for the camera children wants to move with (the body target).")]
+        /// <summary>Object for the camera children want to move with (the body target)</summary>
+        [Tooltip("Object for the camera children want to move with (the body target).")]
         [NoSaveDuringPlay]
         [VcamTargetProperty]
         public Transform m_Follow = null;

@@ -22,7 +22,7 @@ namespace Unity.Cinemachine
         /// Camera will try to maintain this distance from any obstacle or terrain.
         /// </summary>
         [Tooltip("Camera will try to maintain this distance from any obstacle or terrain.  Increase it "
-            + "if necessary to keep the camera from clipping the near edge of obsacles.")]
+            + "if necessary to keep the camera from clipping the near edge of obstacles.")]
         [Delayed]
         public float CameraRadius = 0.4f;
 
