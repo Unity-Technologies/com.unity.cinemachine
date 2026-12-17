@@ -197,6 +197,8 @@ namespace Unity.Cinemachine
             base.OnDisable();
         }
 
+        void OnDestroy() => m_SplineSettings.InvalidateCache();
+
         /// <summary>True if component is enabled and has a spline</summary>
         public override bool IsValid => enabled && Spline != null;
 
